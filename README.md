@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Skills.sh](https://img.shields.io/badge/Agent%20Skills-vn__news-brightgreen.svg)](https://skills.sh)
 [![Nghị định 30/2020/NĐ-CP](https://img.shields.io/badge/Chuẩn%20thể%20thức-NĐ%2030%2F2020%2FNĐ--CP-red.svg)](https://chinhphu.vn)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/phanthanhvan190196-cpu/vn_news)
 
 `vn_news` là bộ kỹ năng Agent Skill chuyên sâu dành cho các AI Coding Assistant (Antigravity, Claude Code, Codex, Cursor...) hỗ trợ phóng viên, biên tập viên, cán bộ truyền thông và chuyên viên công vụ tại Việt Nam tác nghiệp theo chuẩn mực báo chí hiện đại và quy chuẩn thể thức nhà nước.
 

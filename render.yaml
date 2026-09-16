@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: vn-news
+    name: vn-news-web
     env: static
     buildCommand: ""
     staticPublishPath: ./web
@@ -9,3 +9,17 @@ services:
       - path: /*
         name: Cache-Control
         value: no-cache
+
+  - type: worker
+    name: vn-news-telegram-bot
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node bot.js"
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.6-flash

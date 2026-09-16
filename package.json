@@ -1,0 +1,12 @@
+{
+  "name": "vn-news",
+  "version": "1.0.0",
+  "description": "Telegram Bot & Agent Skill for Vietnamese Journalism & Public Administration",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "keywords": ["telegram", "gemini", "vietnam", "journalism", "cchc"],
+  "author": "phanthanhvan190196-cpu",
+  "license": "MIT"
+}

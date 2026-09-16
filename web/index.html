@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vn_news — Chuyên Gia Nghiệp Vụ Báo Chí & Truyền Thông Công Vụ Việt Nam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#b91c1c',
+              gold: '#d97706',
+              navy: '#0f172a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-r from-red-800 via-red-700 to-amber-700 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center border border-white/20">
+          <i class="fa-solid fa-newspaper text-xl text-amber-300"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight flex items-center gap-2">
+            vn_news
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30">Nghị định 30/2020/NĐ-CP</span>
+          </h1>
+          <p class="text-xs text-red-100">Chuyên gia nghiệp vụ báo chí & truyền thông công vụ Việt Nam</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs bg-white/15 px-3 py-1.5 rounded-md border border-white/20 hidden sm:inline-flex items-center gap-2">
+          <i class="fa-solid fa-cloud"></i> Render.com Ready
+        </span>
+        <a href="https://github.com" target="_blank" class="text-xs bg-white text-red-800 hover:bg-amber-100 font-semibold px-3 py-1.5 rounded-md shadow transition flex items-center gap-1.5">
+          <i class="fa-brands fa-github"></i> GitHub Repo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="bg-white border-b border-slate-200 sticky top-[72px] z-40 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 flex space-x-1 sm:space-x-4 overflow-x-auto py-2">
+      <button onclick="switchTab('tab-models')" id="btn-models" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-red-700 bg-red-50 flex items-center gap-2">
+        <i class="fa-solid fa-shapes"></i> 5 Mô Hình Báo Chí
+      </button>
+      <button onclick="switchTab('tab-auditor')" id="btn-auditor" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900 flex items-center gap-2">
+        <i class="fa-solid fa-calculator"></i> Thẩm Định CCHC (0-12đ)
+      </button>
+      <button onclick="switchTab('tab-checklist')" id="btn-checklist" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900 flex items-center gap-2">
+        <i class="fa-solid fa-list-check"></i> Checklist Tác Nghiệp
+      </button>
+      <button onclick="switchTab('tab-rules')" id="btn-rules" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900 flex items-center gap-2">
+        <i class="fa-solid fa-scale-balanced"></i> Quy Chuẩn & Pháp Chế
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
+
+    <!-- TAB 1: 5 MÔ HÌNH BÁO CHÍ -->
+    <section id="tab-models" class="tab-content block space-y-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-book-open text-red-600"></i>
+          5 Mô Hình Bố Cục Báo Chí Chuẩn Mực Tại Việt Nam
+        </h2>
+        <p class="text-sm text-slate-600">
+          Được chuẩn hóa theo giáo trình Báo chí học Việt Nam (Học viện Báo chí & Tuyên truyền) kết hợp nguyên tắc biên tập tòa soạn hiện đại.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- MODEL 1 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-100 text-red-700">Mô hình 1</span>
+              <span class="text-xs text-slate-500 font-medium">Tin nhanh & Hội nghị</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">🔻 Hình Tháp Ngược</h3>
+            <p class="text-xs text-slate-600 mb-4">Thông tin quan trọng nhất đưa lên đầu. Cắt gọt dễ dàng từ dưới lên.</p>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-mono space-y-1 text-slate-700 mb-4">
+              <div class="font-bold text-red-600">1. Tiêu đề (Chủ thể + Hành động)</div>
+              <div>2. Sa-pô 5W1H (&lt;45 từ)</div>
+              <div>3. Thân bài: Báo cáo trung tâm</div>
+              <div>4. Phát biểu chỉ đạo của chủ tọa</div>
+              <div>5. Phân công nhiệm vụ & Thời hạn</div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-500">
+            <strong>Thích hợp:</strong> Tin thời sự, phát ngôn báo chí, thông cáo khẩn.
+          </div>
+        </div>
+
+        <!-- MODEL 2 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-amber-100 text-amber-700">Mô hình 2</span>
+              <span class="text-xs text-slate-500 font-medium">Phóng sự & Chuyên sâu</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">💎 Kết Cấu Kim Cương</h3>
+            <p class="text-xs text-slate-600 mb-4">Đi từ một cá nhân $\rightarrow$ Mở rộng ra bức tranh vĩ mô $\rightarrow$ Đọng lại giải pháp.</p>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-mono space-y-1 text-slate-700 mb-4">
+              <div class="font-bold text-amber-600">1. Đỉnh: Câu chuyện cá nhân vi mô</div>
+              <div>2. Thân: Toàn cảnh số liệu vĩ mô</div>
+              <div>3. Phân tích nguyên nhân chính sách</div>
+              <div>4. Phản hồi của chính quyền</div>
+              <div class="font-bold text-amber-600">5. Đáy: Tương lai nhân vật & Giải pháp</div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-500">
+            <strong>Thích hợp:</strong> Tuyến bài gương sáng, phản ánh bất cập, phóng sự xã hội.
+          </div>
+        </div>
+
+        <!-- MODEL 3 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-blue-100 text-blue-700">Mô hình 3</span>
+              <span class="text-xs text-slate-500 font-medium">Vụ việc & Diễn biến</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">⏳ Kết Cấu Đồng Hồ Cát</h3>
+            <p class="text-xs text-slate-600 mb-4">Nửa trên là tin tức nóng, nửa dưới kể chuyện tường thuật theo dòng thời gian.</p>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-mono space-y-1 text-slate-700 mb-4">
+              <div>1. Nửa trên: Thiệt hại & Hiện trường</div>
+              <div class="font-bold text-blue-600">2. Điểm thắt (The Turn): "Theo hồ sơ..."</div>
+              <div>3. Nửa dưới: Dòng thời gian chi tiết</div>
+              <div>4. Lời khai nhân chứng & Tài liệu</div>
+              <div>5. Đoạn kết: Khắc phục & Trách nhiệm</div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-500">
+            <strong>Thích hợp:</strong> Bài tường thuật vụ án, tai nạn, cứu nạn, phiên tòa.
+          </div>
+        </div>
+
+        <!-- MODEL 4 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-purple-100 text-purple-700">Mô hình 4</span>
+              <span class="text-xs text-slate-500 font-medium">Bình luận & Báo Đảng</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">🏛️ Chính Luận 3 Phần</h3>
+            <p class="text-xs text-slate-600 mb-4">Lập luận chặt chẽ: Đặt vấn đề $\rightarrow$ Giải quyết vấn đề $\rightarrow$ Kết thúc vấn đề.</p>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-mono space-y-1 text-slate-700 mb-4">
+              <div>1. Đặt vấn đề: Khẳng định luận đề</div>
+              <div>2. Luận điểm 1: Thành tựu thực tiễn</div>
+              <div>3. Luận điểm 2: Tồn tại & "Điểm nghẽn"</div>
+              <div>4. Luận điểm 3: Căn nguyên nhận thức</div>
+              <div class="font-bold text-purple-600">5. Kết thúc: 4-5 nhóm giải pháp lớn</div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-500">
+            <strong>Thích hợp:</strong> Bài xã luận, chuyên luận bảo vệ nền tảng tư tưởng.
+          </div>
+        </div>
+
+        <!-- MODEL 5 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between lg:col-span-2">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-700">Mô hình 5</span>
+              <span class="text-xs text-slate-500 font-medium">Báo điện tử hiện đại</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">🎨 Bố Cục Đa Phương Tiện (Emagazine / Megastory)</h3>
+            <p class="text-xs text-slate-600 mb-4">Chia thành các khối (blocks) trực quan, cứ 250-300 từ có 1 điểm dừng thị giác.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 mb-4">
+              <div>• Cover lớn + Tít nghệ thuật</div>
+              <div>• Box trích dẫn (Pull-quote) đắt giá</div>
+              <div>• Tít xen (Subhead H2/H3) dứt khoát</div>
+              <div>• Infographic biểu đồ dữ liệu</div>
+              <div>• Bộ ảnh đôi Before/After</div>
+              <div>• Credits đầy đủ Ekip thực hiện</div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-500">
+            <strong>Thích hợp:</strong> Tuyến bài chuyên đề lớn cuối năm, vinh danh điển hình, hồ sơ tư liệu đặc biệt.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: THẨM ĐỊNH CCHC (CALCULATOR) -->
+    <section id="tab-auditor" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-calculator text-amber-600"></i>
+          Ma Trận Chấm Điểm & Thẩm Định Tính Thực Chất CCHC (0 - 12 Điểm)
+        </h2>
+        <p class="text-sm text-slate-600">
+          Được thiết lập dựa trên bản đồ kiến thức 40 điểm và bộ 13 quy tắc nhận diện CCHC chuẩn mực. Đánh dấu vào các tiêu chí mà hoạt động thực tế đạt được:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- CRITERIA CHECKLIST -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+            <span class="text-xs font-bold uppercase text-slate-500">12 Tiêu Chí Đánh Giá</span>
+            <button onclick="resetAudit()" class="text-xs text-red-600 hover:underline">Đặt lại</button>
+          </div>
+
+          <div id="criteria-list" class="space-y-2.5 text-sm">
+            <!-- Checkboxes rendered by JS -->
+          </div>
+        </div>
+
+        <!-- AUDIT RESULT CARD -->
+        <div class="space-y-6">
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm text-center">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tổng điểm thực chất</span>
+            <div id="score-display" class="text-5xl font-black text-red-700 my-3">0 / 12</div>
+            <div id="level-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+              Mức 1: Không phải CCHC
+            </div>
+            <p id="level-desc" class="text-xs text-slate-600 mt-4 text-left leading-relaxed border-t border-slate-100 pt-3">
+              Hoạt động quản lý/nghiệp vụ thông thường. CẤM gán nhãn "đột phá CCHC" trên tiêu đề bài báo.
+            </p>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-xs text-amber-900 space-y-2">
+            <div class="font-bold flex items-center gap-1.5 text-amber-800">
+              <i class="fa-solid fa-triangle-exclamation"></i> Bộ lọc "3 Cổng kiểm soát"
+            </div>
+            <p><strong>Cổng 1:</strong> Sau hoạt động, cách làm việc có khác trước không?</p>
+            <p><strong>Cổng 2:</strong> Có giảm thời gian, giảm chi phí, tăng minh bạch không?</p>
+            <p><strong>Cổng 3:</strong> Có số liệu chứng minh Trước - Sau không?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHECKLIST TÁC NGHIỆP -->
+    <section id="tab-checklist" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-clipboard-check text-emerald-600"></i>
+          Bảng Kiểm (Checklist) Tác Nghiệp & Thu Thập Tin Bài
+        </h2>
+        <p class="text-sm text-slate-600">
+          Bộ câu hỏi và giấy tờ bắt buộc phóng viên/chuyên viên truyền thông phải chuẩn bị trước khi rời cơ quan đi lấy tin.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-id-card text-red-600"></i> 1. Giấy tờ & Pháp lý tùy thân
+          </h3>
+          <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside">
+            <li>Thẻ Nhà báo còn hạn HOẶC Giấy giới thiệu cơ quan (ghi rõ nơi đến, nội dung, thời hạn).</li>
+            <li>Căn cước công dân (bản gốc).</li>
+            <li>Công văn đề nghị đặt lịch làm việc (đã có dấu xác nhận tiếp nhận).</li>
+            <li>Thẻ đại biểu / Giấy mời báo chí tham dự sự kiện.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-file-invoice text-blue-600"></i> 2. Tài liệu văn bản cần xin tại chỗ
+          </h3>
+          <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside">
+            <li>Báo cáo trung tâm hoặc Kế hoạch chính thức có số hiệu và dấu đỏ.</li>
+            <li>Quyết định phê duyệt Đề án của cấp trên làm căn cứ pháp lý.</li>
+            <li>Phụ lục số liệu thống kê chi tiết (không ghi nhận số ước tính miệng).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-comments text-amber-600"></i> 3. Bộ 5 câu hỏi chuẩn vàng
+          </h3>
+          <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside">
+            <li><strong>Câu 1:</strong> Trước đây đơn vị làm việc này như thế nào?</li>
+            <li><strong>Câu 2:</strong> Bây giờ làm như thế nào?</li>
+            <li><strong>Câu 3:</strong> Cốt lõi đã thay đổi điều gì (quy trình hay công nghệ)?</li>
+            <li><strong>Câu 4:</strong> Ai là người được hưởng lợi trực tiếp?</li>
+            <li><strong>Câu 5:</strong> Có con số nào chứng minh kết quả (thời gian, chi phí)?</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-camera text-purple-600"></i> 4. Thiết bị & Tư liệu hiện trường
+          </h3>
+          <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside">
+            <li>Máy ghi âm / Điện thoại: Bộ nhớ trống &gt;10GB, thu thử 10s trước giờ khai mạc.</li>
+            <li>Máy ảnh / Pin sạc dự phòng 100%, thẻ nhớ đã dọn sạch.</li>
+            <li>Chụp ảnh thao tác thật của cán bộ/người dân (không chỉ chụp bục phát biểu).</li>
+            <li>Sổ tay tác nghiệp & 2 cây bút bi dự phòng.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUY CHUẨN & PHÁP CHẾ -->
+    <section id="tab-rules" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-scale-balanced text-red-700"></i>
+          Quy Chuẩn Thể Thức & Rào Chắn Pháp Lý Báo Chí
+        </h2>
+        <p class="text-sm text-slate-600">
+          Tuân thủ Nghị định 30/2020/NĐ-CP, Luật Báo chí, Luật Trẻ em và Luật Bảo vệ dữ liệu cá nhân (VN-PDPL).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">1. Viết hoa chức vụ theo Nghị định 30</h3>
+          <p class="text-xs text-slate-600">Chỉ viết hoa chữ cái đầu của các chức vụ lãnh đạo cấp cao:</p>
+          <div class="bg-slate-50 p-3 rounded text-xs text-slate-700 space-y-1">
+            <p>• Tổng Bí thư, Chủ tịch nước, Thủ tướng Chính phủ, Chủ tịch Quốc hội.</p>
+            <p>• Ủy viên Bộ Chính trị, Bí thư Trung ương Đảng, Phó Thủ tướng Chính phủ.</p>
+            <p>• Bộ trưởng, Chủ tịch Ủy ban nhân dân cấp tỉnh, Bí thư Tỉnh ủy.</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">2. Định dạng số liệu kiểu Việt Nam</h3>
+          <div class="bg-slate-50 p-3 rounded text-xs text-slate-700 space-y-1">
+            <p>• Dấu chấm hàng nghìn: <code>1.500.000 đồng</code></p>
+            <p>• Dấu phẩy thập phân: <code>12,5%</code>, <code>4,8 điểm</code></p>
+            <p>• Văn xuôi kết hợp chữ: <code>2,5 tỷ đồng</code>, <code>350 triệu đồng</code></p>
+            <p>• Ngày tháng: <code>ngày 16/9/2026</code> hoặc <code>ngày 16 tháng 9 năm 2026</code></p>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">3. Rào chắn bảo vệ dữ liệu & Nhân quyền</h3>
+          <div class="bg-slate-50 p-3 rounded text-xs text-slate-700 space-y-1">
+            <p>• Tuyệt đối không công khai số CCCD, tài khoản ngân hàng, bệnh án (VN-PDPL).</p>
+            <p>• Làm mờ mặt, viết tắt tên nạn nhân và trẻ em dưới 16 tuổi trong vụ án.</p>
+            <p>• Nguyên tắc suy đoán vô tội: Dùng "nghi phạm", "bị can", cấm gọi "kẻ phạm tội" trước phán quyết của Tòa án.</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">4. Bộ lọc từ ngữ cấm (Red Flags)</h3>
+          <div class="bg-slate-50 p-3 rounded text-xs text-slate-700 space-y-1">
+            <p>• ❌ Không dùng dấu chấm than <code>!</code> trong câu văn tin tức công vụ.</p>
+            <p>• ❌ Không dùng tính từ cảm thán: <em>"vô cùng sốc", "kinh hoàng", "thần tốc"</em>.</p>
+            <p>• ❌ Không tô hồng: Biến hội nghị, phong trào thành <em>"đột phá cải cách"</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <p class="text-slate-200 font-semibold mb-1">Bộ Kỹ Năng Báo Chí & Công Vụ vn_news</p>
+        <p>Phát triển chuẩn hóa cho hệ sinh thái Agentic AI & Tòa soạn Báo chí Việt Nam.</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Giấy phép: MIT License</span>
+        <span>•</span>
+        <a href="https://github.com" class="hover:text-white transition">GitHub</a>
+        <span>•</span>
+        <a href="https://render.com" class="hover:text-white transition">Render Cloud</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const criteriaData = [
+      "1. Mục tiêu cải tiến khắc phục bất cập rõ ràng",
+      "2. Sửa đổi, chuẩn hóa, nâng cao chất lượng quy định/quy chế",
+      "3. Cắt giảm bước, giảm giấy tờ, rút ngắn thời gian, giảm đi lại",
+      "4. Loại bỏ chồng chéo, sắp xếp đầu mối tổ chức hợp lý",
+      "5. Phân cấp, phân quyền rõ ràng đi kèm nguồn lực và trách nhiệm",
+      "6. Đổi mới đánh giá công vụ theo kết quả, chuẩn hóa tác phong",
+      "7. Tiết kiệm và sử dụng nguồn lực công hiệu quả",
+      "8. Số hóa, kết nối dữ liệu liên thông, tự động hóa dịch vụ",
+      "9. Giảm gánh nặng, cải thiện trải nghiệm người dân/người học",
+      "10. Minh bạch quy trình, thẩm quyền, thời hạn, trách nhiệm giải trình",
+      "11. Chứng minh được kết quả đầu ra/tác động bằng số liệu đối chứng",
+      "12. Có khả năng chuẩn hóa, duy trì lâu dài và nhân rộng"
+    ];
+
+    function renderCriteria() {
+      const container = document.getElementById('criteria-list');
+      container.innerHTML = criteriaData.map((text, idx) => `
+        <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 border border-slate-100 transition cursor-pointer">
+          <input type="checkbox" onchange="updateScore()" class="criterion-cb mt-0.5 w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500">
+          <span class="text-slate-700">${text}</span>
+        </label>
+      `).join('');
+    }
+
+    function updateScore() {
+      const checkboxes = document.querySelectorAll('.criterion-cb');
+      let score = 0;
+      checkboxes.forEach(cb => { if(cb.checked) score++; });
+
+      document.getElementById('score-display').innerText = `${score} / 12`;
+      const badge = document.getElementById('level-badge');
+      const desc = document.getElementById('level-desc');
+
+      if (score <= 2) {
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700";
+        badge.innerText = "Mức 1: Không phải CCHC (0 - 2đ)";
+        desc.innerText = "Hoạt động quản lý/nghiệp vụ thông thường. CẤM gán nhãn 'đột phá CCHC' trên tiêu đề; chỉ đưa tin sự kiện thông thường.";
+      } else if (score <= 4) {
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-800";
+        badge.innerText = "Mức 2: Hoạt động hỗ trợ / Phong trào (3 - 4đ)";
+        desc.innerText = "Tập huấn, tuyên truyền, hội thi, phát động thi đua. Viết tin vắn phong trào dưới 350 từ theo mô hình Hình tháp ngược.";
+      } else if (score <= 6) {
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800";
+        badge.innerText = "Mức 3: Có yếu tố CCHC bước đầu (5 - 6đ)";
+        desc.innerText = "Đã có cải tiến một số khâu. Viết bài phản ánh theo mô hình Đồng hồ cát, chỉ rõ cả nỗ lực lẫn điểm nghẽn cần hoàn thiện.";
+      } else if (score <= 9) {
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+        badge.innerText = "Mức 4: Hoạt động CCHC rõ ràng, thực chất (7 - 9đ)";
+        desc.innerText = "Thay đổi rõ rệt cách làm và đo đếm được kết quả. Viết bài biểu dương mô hình điển hình theo mô hình Viên kim cương chuyên sâu.";
+      } else {
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800";
+        badge.innerText = "Mức 5: Đột phá có tính hệ thống (10 - 12đ)";
+        desc.innerText = "Đột phá đồng thời thể chế, quy trình, công nghệ, con người. Viết bài Chính luận 3 phần hoặc Emagazine nhân rộng cấp tỉnh/ngành.";
+      }
+    }
+
+    function resetAudit() {
+      document.querySelectorAll('.criterion-cb').forEach(cb => cb.checked = false);
+      updateScore();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('text-red-700', 'bg-red-50');
+        btn.classList.add('text-slate-600');
+      });
+
+      const activeBtnMap = {
+        'tab-models': 'btn-models',
+        'tab-auditor': 'btn-auditor',
+        'tab-checklist': 'btn-checklist',
+        'tab-rules': 'btn-rules'
+      };
+
+      const activeBtn = document.getElementById(activeBtnMap[tabId]);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-600');
+        activeBtn.classList.add('text-red-700', 'bg-red-50');
+      }
+    }
+
+    window.onload = () => {
+      renderCriteria();
+    };
+  </script>
+</body>
+</html>

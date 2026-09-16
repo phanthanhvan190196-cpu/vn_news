@@ -10,16 +10,18 @@ services:
         name: Cache-Control
         value: no-cache
 
-  - type: worker
-    name: vn-news-telegram-bot
-    env: node
+  - type: web
+    name: vn-news-bot
+    env: docker
     plan: free
-    buildCommand: "npm install"
-    startCommand: "node bot.js"
+    dockerfilePath: ./Dockerfile
     envVars:
+      - key: PORT
+        value: 10000
       - key: TELEGRAM_BOT_TOKEN
         sync: false
       - key: GOOGLE_API_KEY
         sync: false
       - key: GEMINI_MODEL
         value: gemini-3.6-flash
+

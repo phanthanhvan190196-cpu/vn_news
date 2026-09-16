@@ -6,6 +6,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const http = require('http');
 
 // Cấu hình Keys từ User
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "8793137190:AAFEiOvwMfEnakP8VN7WscsLl6SpFU_LpGg";
@@ -302,4 +303,25 @@ console.log(`- Bot Token: ${TELEGRAM_BOT_TOKEN.substring(0, 15)}...`);
 console.log(`- Gemini Model: ${GEMINI_MODEL}`);
 console.log("- Đang kết nối Telegram Long-polling...");
 
+// Khởi chạy HTTP Server để đáp ứng Health Check của Render Web Service (tránh Port Scan Timeout)
+const PORT = process.env.PORT || 10000;
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+  res.end(`<!DOCTYPE html>
+<html>
+<head><title>VN_NEWS Bot Status</title></head>
+<body style="font-family: system-ui, sans-serif; text-align: center; padding: 50px;">
+  <h1 style="color: #0d9488;">VN_NEWS Telegram Bot is LIVE!</h1>
+  <p>Status: <strong>Running & Healthy</strong></p>
+  <p>Telegram: <a href="https://t.me/VAN_NEWS_BOT" target="_blank">@VAN_NEWS_BOT</a></p>
+  <p>Engine: Google Gemini 3.6 Flash</p>
+</body>
+</html>`);
+});
+
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`- Web Health Check Server running on port ${PORT}`);
+});
+
 pollUpdates();
+

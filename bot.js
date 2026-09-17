@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
+const { askAIRouterWithHistory } = require('./ai-router');
 
 // Cấu hình Keys từ User
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "8793137190:AAFEiOvwMfEnakP8VN7WscsLl6SpFU_LpGg";
@@ -139,30 +140,7 @@ async function generateGeminiReply(chatId, userMessage) {
     history = history.slice(history.length - 10);
   }
 
-  const payload = {
-    system_instruction: {
-      parts: [{ text: SYSTEM_INSTRUCTION }]
-    },
-    contents: history,
-    generationConfig: {
-      temperature: 0.7,
-      topP: 0.95,
-      maxOutputTokens: 8192
-    }
-  };
-
-  const res = await fetch(GEMINI_API, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-
-  const data = await res.json();
-  if (data.error) {
-    throw new Error(data.error.message);
-  }
-
-  const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Xin lỗi, tôi chưa thể phản hồi lúc này.";
+  const replyText = (await askAIRouterWithHistory(history, SYSTEM_INSTRUCTION)) || "Xin lỗi, tôi chưa thể phản hồi lúc này.";
 
   history.push({
     role: "model",

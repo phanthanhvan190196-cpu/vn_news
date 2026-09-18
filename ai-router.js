@@ -4,7 +4,12 @@
  */
 
 function parseKeyList(pluralEnv, singularEnv) {
-  const raw = process.env[pluralEnv] || process.env[singularEnv] || "";
+  const raw =
+    process.env[pluralEnv] ||
+    process.env[singularEnv] ||
+    process.env[`${pluralEnv}_02`] ||
+    process.env[`${singularEnv}_02`] ||
+    "";
   return raw
     .split(",")
     .map((k) => k.trim())
